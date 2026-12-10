@@ -1,7 +1,7 @@
 # 科研进度与打卡追踪（PROGRESS）
 
 > **当前阶段**：阶段一 · 第 1 个月（基础与核心组件）  
-> **当前任务**：前置热身 / Week 1 Day 1 准备中  
+> **当前任务**：Week 1 Day 2（20ms vs 80ms 帧长对比与算法固有延迟分析）  
 > **协作模式**：半引导留空（核心算法给框架与 `# TODO`，校验通过后过关）  
 > **算力环境**：本地 Windows（轻量 DSP / 笔记） + AutoDL Linux GPU（微调 / 流式 ASR / Codec / 显存压测）
 
@@ -31,7 +31,7 @@
 ## 三、第 1 个月逐日打卡表
 
 ### Week 1：音频信号基础（DSP）与 Transformer / KV-Cache 底座
-- [ ] **W1-D1**：HF Audio Course 采样率/帧长/帧移 + 手写 Hann 窗、STFT、Log-Mel
+- [x] **W1-D1**：HF Audio Course 采样率/帧长/帧移 + 手写 Hann 窗、STFT、Log-Mel（已完成 `day1_stft_logmel.ipynb` 全部 4 项校验、`day1_spectrograms.png` 与因果对比实验）
 - [ ] **W1-D2**：时间-频率分辨率与算法固有延迟 + 对比 `20ms` vs `80ms` 帧长
 - [ ] **W1-D3**：复习 CS336 自回归解码 + 手写极简 Decoder-only Transformer
 - [ ] **W1-D4**：KV-Cache 显存增长规律 + 加入 KV-Cache 并验证对齐与提速
@@ -78,4 +78,5 @@
 
 | 日期 | 所属模块 | 问题描述 / Bad Case | 根因与解决办法 |
 | :--- | :--- | :--- | :--- |
-| _待记录_ | | | |
+| 2026-12-10 | W1-D1（本地环境） | Miniconda 默认 `defaults` 频道报 `CondaToSNonInteractiveError`，且 `base` 为 Python 3.14 过新 | 使用 `--override-channels -c conda-forge` 创建 `fd-m1` (Python 3.10) + `uv pip` 装 CPU 版 `torch`/`torchaudio` |
+| 2026-12-10 | W1-D1（DSP/Code Review） | ① IDE 误导 `sympy.tensor`；② `return` 写在 `assert`/`if f_max is None:` 之前导致保护成死代码；③ 算 `center=True` 未来泄露时误按 `3 帧 × 25ms = 75ms` | ① 删掉无用导包，直接对入参 `waveform.unfold`；② 实现代码放前置校验之后；③ `center=True` 仅右侧 `n_fft/2=200` 点跨入未来，实际偷看 `200/16000 = 12.5ms`（半个窗长） |
