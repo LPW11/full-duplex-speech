@@ -1,0 +1,66 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.conda/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Model Weights, Checkpoints & Large Binaries (strictly excluded from Git)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+*.onnx
+*.tar
+*.tar.gz
+*.zip
+*.7z
+
+# Audio Datasets & Bulk Generated Audio
+# Keep tiny listening/regression clips inside any */samples/ directory
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.m4a
+*.pcm
+!**/samples/*.wav
+!**/samples/*.flac
+!**/samples/*.mp3
+
+# Local Data, Caches & Experiment Heavy Outputs
+data/
+datasets/
+checkpoints/
+weights/
+pretrained/
+cache/
+.cache/
+wandb/
+runs/
+lightning_logs/
+outputs/
+*.log
+
+# OS & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets & Environment Variables
+.env
+.env.local
+*.pem
+*.key
